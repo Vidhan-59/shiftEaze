@@ -65,7 +65,15 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
   },
-  icons: { icon: "/favicon.svg" },
+  // All generated from the official logo's icon (public/assets/brand/shifteaze-logo.svg).
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
   // Google Search Console ownership verification (renders <meta name="google-site-verification">).
   verification: { google: "EoWYQtGuYWtDRUHfb2ecTui1vxl5hTn8eOa-e1fhcvs" },
   robots: { index: true, follow: true },

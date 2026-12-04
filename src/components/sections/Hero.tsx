@@ -77,8 +77,14 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10 max-w-[1600px] lg:!px-8 xl:!px-14">
-        {/* First screen: copy, artwork and intro all fit one viewport */}
-        <div className="flex flex-col justify-center pt-24 lg:h-[100svh] lg:min-h-[560px] lg:pb-4 lg:pt-[72px]">
+        {/*
+          First screen: copy, artwork and intro fill one viewport. min-h, not a
+          fixed h: on short laptop screens (1024×768, 1366×657…) the content is
+          taller than the viewport, and a fixed height made justify-center push
+          the H1 up behind the fixed navbar. Now the hero grows downward instead.
+          pt clears the 73px navbar with a small gap.
+        */}
+        <div className="flex flex-col justify-center pt-24 lg:min-h-[100svh] lg:pb-4 lg:pt-[88px]">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-16">
           {/* Copy */}
           <div>
